@@ -8,6 +8,8 @@ defmodule RpiTools.MixProject do
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      compilers: [:elixir_make] ++ Mix.compilers(),
+      make_clean: ["clean"],
       name: "Rpi tools",
       description: "TODO: write a proper description",
       docs: docs(),
@@ -63,6 +65,7 @@ defmodule RpiTools.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:elixir_make, "~> 0.8", runtime: false},
       {:igniter, "~> 0.6", optional: true, runtime: false},
       {:nstandard, "~> 0.1"},
       {:ex_doc, "~> 0.31", only: [:dev, :test], runtime: false},
